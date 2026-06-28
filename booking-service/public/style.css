@@ -1,0 +1,113 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1b1f23;
+}
+
+body {
+  margin: 0;
+  background: #f5f6f8;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #57606a;
+  margin-top: 0;
+}
+
+.meta {
+  color: #6e7781;
+  font-size: 0.85rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.resource-list,
+.booking-list {
+  list-style: none;
+  padding: 0;
+}
+
+.booking {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+form input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+button {
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1a5fd0;
+}
+
+.link-button {
+  background: none;
+  color: #cf222e;
+  padding: 0;
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.link-button:hover {
+  background: none;
+  color: #a40e26;
+}
+
+.banner {
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.banner-error {
+  background: #ffebe9;
+  border: 1px solid #ff8182;
+  color: #82071e;
+}
+
+.banner-success {
+  background: #dafbe1;
+  border: 1px solid #4ac26b;
+  color: #116329;
+}

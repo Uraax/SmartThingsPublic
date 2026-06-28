@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Service</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Shared Resources</h1>
+    <p class="subtitle">Create a resource (laundry room, sauna, etc.) and let others book time slots for it.</p>
+
+    <% if (error) { %><p class="banner banner-error"><%= error %></p><% } %>
+    <% if (success) { %><p class="banner banner-success"><%= success %></p><% } %>
+
+    <section class="card">
+      <h2>Add a resource</h2>
+      <form method="post" action="/resources">
+        <label>Resource name
+          <input type="text" name="name" placeholder="e.g. Sauna" required>
+        </label>
+        <label>Description (optional)
+          <input type="text" name="description" placeholder="e.g. Basement sauna, max 4 people">
+        </label>
+        <label>Your name
+          <input type="text" name="createdBy" placeholder="e.g. Fredrik" required>
+        </label>
+        <button type="submit">Create resource</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Available resources</h2>
+      <% if (resources.length === 0) { %>
+        <p>No resources yet &mdash; add one above.</p>
+      <% } else { %>
+        <ul class="resource-list">
+          <% resources.forEach(function(resource) { %>
+            <li class="card">
+              <a href="/resources/<%= resource.id %>"><strong><%= resource.name %></strong></a>
+              <% if (resource.description) { %><p><%= resource.description %></p><% } %>
+              <p class="meta">Added by <%= resource.created_by %></p>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

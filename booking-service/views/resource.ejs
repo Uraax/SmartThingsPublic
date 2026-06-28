@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= resource.name %> &middot; Booking Service</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <p><a href="/">&larr; All resources</a></p>
+    <h1><%= resource.name %></h1>
+    <% if (resource.description) { %><p class="subtitle"><%= resource.description %></p><% } %>
+    <p class="meta">Added by <%= resource.created_by %></p>
+
+    <% if (error) { %><p class="banner banner-error"><%= error %></p><% } %>
+    <% if (success) { %><p class="banner banner-success"><%= success %></p><% } %>
+
+    <section class="card">
+      <h2>Book a time slot</h2>
+      <form method="post" action="/resources/<%= resource.id %>/bookings">
+        <label>Your name
+          <input type="text" name="bookedBy" value="<%= form.bookedBy || '' %>" placeholder="e.g. Fredrik" required>
+        </label>
+        <label>Start
+          <input type="datetime-local" name="startTime" value="<%= form.startTime || '' %>" required>
+        </label>
+        <label>End
+          <input type="datetime-local" name="endTime" value="<%= form.endTime || '' %>" required>
+        </label>
+        <button type="submit">Book it</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Upcoming bookings</h2>
+      <% if (bookings.length === 0) { %>
+        <p>No upcoming bookings yet.</p>
+      <% } else { %>
+        <ul class="booking-list">
+          <% bookings.forEach(function(booking) { %>
+            <li class="card booking">
+              <span><%= formatRange(booking.start_time, booking.end_time) %> &mdash; <strong><%= booking.booked_by %></strong></span>
+              <form method="post" action="/resources/<%= resource.id %>/bookings/<%= booking.id %>/cancel">
+                <button type="submit" class="link-button">Cancel</button>
+              </form>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>
